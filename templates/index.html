@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Recommender</title>
+
+    <style>
+        body{
+            background:#111827;
+            color:white;
+            font-family:Arial,sans-serif;
+            display:flex;
+            justify-content:center;
+            padding-top:50px;
+        }
+
+        .container{
+            width:700px;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        .search-box{
+            display:flex;
+            gap:10px;
+        }
+
+        input{
+            flex:1;
+            padding:12px;
+            border:none;
+            border-radius:8px;
+        }
+
+        button{
+            padding:12px 20px;
+            border:none;
+            border-radius:8px;
+            background:#e50914;
+            color:white;
+            cursor:pointer;
+        }
+
+        #results{
+            margin-top:20px;
+        }
+
+        .movie{
+            background:#1f2937;
+            padding:15px;
+            border-radius:8px;
+            margin-bottom:10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎬 Movie Recommender</h1>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="movieInput"
+            placeholder="Enter movie name"
+        >
+
+        <button onclick="searchMovie()">
+            Search
+        </button>
+    </div>
+
+    <div id="results"></div>
+
+</div>
+
+<script>
+
+async function searchMovie() {
+
+    const movieName =
+        document.getElementById("movieInput").value;
+
+    const response =
+        await fetch(
+            `/recommend?movie=${encodeURIComponent(movieName)}`
+        );
+
+    const movies =
+        await response.json();
+
+    console.log("Received:", movies);
+
+    const results =
+        document.getElementById("results");
+
+    results.innerHTML = "";
+
+    movies.forEach(movie => {
+
+        const div =
+            document.createElement("div");
+
+        div.className = "movie";
+        div.textContent = movie;
+
+        results.appendChild(div);
+
+    });
+}
+
+document
+.getElementById("movieInput")
+.addEventListener("keydown", function(event){
+
+    if(event.key === "Enter"){
+        searchMovie();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
